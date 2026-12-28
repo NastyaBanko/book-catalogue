@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Library</title>
+  <!-- Styles are inlined so the page is styled before the script is downloaded -->
+  <style><%= require('./styles/variables.css') %></style>
+  <style><%= require('./styles/main.css') %></style>
+</head>
+<body class="page">
+  <header class="header">
+    <div class="container header__container">
+      <div class="logo">
+        <span class="logo__icon"></span>
+        <div>
+          <div class="logo__title">The Library</div>
+          <div class="logo__text">Discover your next favorite book</div>
+        </div>
+      </div>
+      <div class="themes" id="themes" aria-label="Color theme">
+        <button class="themes__button" type="button" data-theme="light">Light</button>
+        <button class="themes__button" type="button" data-theme="dark">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 class="hero__title">Discover Your Next Great Read</h1>
+    <p class="hero__text">Search millions of books, build your personal library, and never lose track of what to read next.</p>
+    <div class="search">
+      <label class="search__field">
+        <input class="search__input" id="search-input" type="text" placeholder="Search for books by title or author..." aria-label="Search books" autocomplete="off">
+      </label>
+    </div>
+  </section>
+
+  <main class="container main">
+    <section>
+      <div class="toolbar" id="toolbar" hidden>
+        <select class="toolbar__select" id="author-filter" aria-label="Filter by author"></select>
+      </div>
+      <div class="loader" id="books-loader" role="status" aria-label="Loading books"></div>
+      <div class="status" id="status" role="status" hidden></div>
+      <div class="books" id="books"></div>
+    </section>
+
+    <aside class="favorites">
+      <div class="favorites__header">
+        <div>
+          <h2 class="favorites__title">Favorites</h2>
+          <span id="favorites-count">0 books saved</span>
+        </div>
+      </div>
+      <ul class="favorites__list" id="favorites-list"></ul>
+      <div class="loader" id="favorites-loader" role="status" aria-label="Loading favorites"></div>
+      <p class="favorites__empty" id="favorites-empty" hidden>No favorite books yet.</p>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    Powered by <a class="footer__link" href="https://openlibrary.org/" target="_blank" rel="noopener">Open Library</a>
+  </footer>
+
+  <!-- Restores the saved theme before the main script is downloaded -->
+  <script>
+    let theme = 'light';
+    try {
+      if (JSON.parse(localStorage.getItem('theme')) === 'dark') theme = 'dark';
+    } catch {}
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('.themes__button[data-theme="' + theme + '"]').classList.add('themes__button_active');
+  </script>
+</body>
+</html>

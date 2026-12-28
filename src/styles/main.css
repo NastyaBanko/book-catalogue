@@ -1,0 +1,388 @@
+:root {
+    /* The width does not change when the scrollbar appears or disappears */
+    scrollbar-gutter: stable;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+}
+
+.hero__title,
+.favorites__title,
+.logo__title {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--title);
+}
+
+.themes__button,
+.search__input,
+.toolbar__select,
+.heart {
+    font: inherit;
+}
+
+.themes__button,
+.heart {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.container {
+    width: 100%;
+    max-width: 1296px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.header {
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+}
+
+.header__container,
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.header__container {
+    justify-content: space-between;
+}
+
+.logo__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--green) url('assets/book.svg') center / 24px no-repeat;
+}
+
+.logo__title {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.logo__text {
+    font-size: 13px;
+}
+
+.themes {
+    display: flex;
+    gap: 6px;
+}
+
+.themes__button {
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--text);
+}
+
+.themes__button_active {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+}
+
+.hero {
+    text-align: center;
+    padding: 48px 16px 40px;
+}
+
+.hero__title {
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 8px;
+}
+
+.hero__text {
+    max-width: 500px;
+    margin: 0 auto 24px;
+    font-size: 17px;
+}
+
+.search {
+    max-width: 590px;
+    margin: 0 auto;
+}
+
+.search__field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.search__field::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background: url('assets/search.svg') center no-repeat;
+}
+
+.search__input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: var(--title);
+    outline: 0;
+}
+
+.search__field:focus-within {
+    border-color: var(--green);
+}
+
+.main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 232px;
+    gap: 16px;
+    align-items: start;
+    padding-bottom: 40px;
+}
+
+.toolbar {
+    margin-bottom: 12px;
+}
+
+.toolbar__select {
+    appearance: none;
+    max-width: 100%;
+    padding: 6px 36px 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card) url('assets/chevron.svg') right 12px center / 14px no-repeat;
+    color: var(--title);
+}
+
+.status {
+    text-align: center;
+    padding: 32px 0;
+    font-size: 18px;
+}
+
+.books {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px 12px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background: var(--secondary);
+}
+
+.cover_empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 13px;
+}
+
+.cover_loading {
+    color: transparent;
+}
+
+.loader,
+.card:has(.cover_loading)::before {
+    width: var(--loader-size);
+    height: var(--loader-size);
+    border: 3px solid var(--border);
+    border-top-color: var(--green);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.loader {
+    margin: 16px auto;
+}
+
+.card:has(.cover_loading)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc(50% - var(--loader-size) / 2);
+    margin-top: calc(75% - var(--loader-size) / 2);
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.card__info {
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+.book-info__title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--title);
+}
+
+.book-info__title,
+.book-info__author {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.book-info__year {
+    font-size: 12px;
+}
+
+.heart {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: url('assets/heart.svg') center / 16px no-repeat;
+}
+
+.heart_active {
+    background-image: url('assets/heart-filled.svg');
+}
+
+.card__heart {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: rgba(255, 255, 255, 0.85);
+}
+
+.favorites {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.favorites__header {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.favorites__header::before {
+    content: '';
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--favorite) url('assets/heart.svg') center / 16px no-repeat;
+}
+
+.favorites__title {
+    font-size: 16px;
+}
+
+.favorites__list {
+    list-style: none;
+    padding: 0 12px;
+    max-height: calc(var(--favorite-height) * 4);
+    overflow-y: auto;
+}
+
+.favorites__empty {
+    padding: 16px 12px;
+    font-size: 14px;
+}
+
+.favorite {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: var(--favorite-height);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.favorite__cover {
+    width: 48px;
+    border-radius: 6px;
+    font-size: 9px;
+}
+
+.favorite__info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.book-info_compact .book-info__title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 14px;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.footer {
+    padding: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 14px;
+}
+
+.footer__link {
+    color: var(--green);
+    text-decoration: none;
+}
+
+@media (max-width: 1100px) {
+    .books {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .main {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .books {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        padding: 32px 16px;
+    }
+}
