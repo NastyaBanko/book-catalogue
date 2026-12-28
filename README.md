@@ -15,7 +15,7 @@ npm run build    # optimized production build in dist/
 The build output is `dist/index.html`, `dist/bundle.js` and `dist/assets/` (icons).
 
 ### Deployment (GitHub Pages)
-
+Visit link https://nastyabanko.github.io/book-catalogue/
 
 ## Folder structure
 | Folder | Contents |
