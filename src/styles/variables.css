@@ -24,6 +24,7 @@
 
 /* Alternative color schemes */
 :root[data-theme="dark"] {
+    color-scheme: dark;
     --white: #2c2925;
     --green: #3c8d6a;
     --title: #f3efe8;
